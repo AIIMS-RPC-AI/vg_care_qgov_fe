@@ -26,7 +26,7 @@ interface Props {
  * Takes the place of the studio's Save button.
  * - Live questionnaire, user cannot publish: "Submit for approval" (a change request, no PUT).
  * - Draft, user can publish: Save plus "Publish".
- * - Anything else: the host's Save.
+ * - Ungoverned (personal) form, or anything else: the host's Save.
  */
 function StudioActionsInner({
   questionnaireId,
@@ -63,6 +63,10 @@ function StudioActionsInner({
     onSuccess: () => window.location.reload(),
     onError: (e: Error) => setError(e.message),
   });
+
+  // Personal forms are outside governance: the host's Save, as for any ungoverned form.
+  if (capabilities.data && !capabilities.data.governed)
+    return <>{saveButton}</>;
 
   if (status === "active" && !capabilities.isError && !canPublish) {
     const onClick = () => {

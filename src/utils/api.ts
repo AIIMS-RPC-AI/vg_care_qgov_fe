@@ -122,6 +122,7 @@ export interface ChangeRequestDetail extends ChangeRequest {
 }
 
 export interface Capabilities {
+  governed: boolean;
   can_edit: boolean;
   can_publish: boolean;
 }
